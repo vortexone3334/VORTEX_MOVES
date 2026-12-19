@@ -1,0 +1,571 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VORTEX_MOVES - اكتشف الأفلام والمسلسلات والأنمي وروابط مشاهدتها القانونية.">
+  <meta name="theme-color" content="#080b09">
+
+  <title>VORTEX_MOVES | عالم المشاهدة</title>
+
+  <style>
+    :root {
+      --green: #39ff72;
+      --bg: #080b09;
+      --panel: #101612;
+      --card: #121a15;
+      --muted: #9ba99e;
+      --border: #23442d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background: var(--bg);
+      color: white;
+      font-family: Arial, sans-serif;
+    }
+
+    a {
+      text-decoration: none;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(16,22,18,.96);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 17px 5%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 15px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      color: var(--green);
+      font-size: 25px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    nav {
+      display: flex;
+      gap: 18px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: white;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    nav a:hover {
+      color: var(--green);
+    }
+
+    .hero {
+      text-align: center;
+      padding: 85px 5% 65px;
+      background:
+        radial-gradient(ellipse at top, #173923 0%, transparent 65%),
+        linear-gradient(130deg, #101c14, #080b09);
+    }
+
+    .tag {
+      display: inline-block;
+      color: var(--green);
+      border: 1px solid var(--border);
+      border-radius: 30px;
+      padding: 8px 15px;
+      font-size: 12px;
+      margin-bottom: 22px;
+    }
+
+    .hero h1 {
+      font-size: clamp(30px, 6vw, 48px);
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--green);
+    }
+
+    .hero p {
+      color: #b7c4ba;
+      line-height: 1.9;
+      max-width: 550px;
+      margin: auto auto 25px;
+    }
+
+    .search-box {
+      max-width: 520px;
+      margin: auto;
+    }
+
+    .search {
+      width: 100%;
+      padding: 16px;
+      border: 1px solid var(--green);
+      border-radius: 12px;
+      background: var(--panel);
+      color: white;
+      outline: none;
+      font-size: 14px;
+    }
+
+    .search:focus {
+      box-shadow: 0 0 15px #39ff7230;
+    }
+
+    main {
+      padding: 40px 5%;
+    }
+
+    .section-title {
+      font-size: 22px;
+      border-right: 4px solid var(--green);
+      padding-right: 12px;
+      margin: 25px 0;
+    }
+
+    .categories {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 35px;
+    }
+
+    .category {
+      padding: 12px 20px;
+      border-radius: 9px;
+      background: #142019;
+      border: 1px solid var(--border);
+      color: var(--green);
+      cursor: pointer;
+      font-size: 13px;
+      transition: .3s;
+    }
+
+    .category:hover,
+    .category.active {
+      background: var(--green);
+      color: #071009;
+    }
+
+    .movies {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+      gap: 18px;
+    }
+
+    .movie {
+      background: var(--card);
+      border: 1px solid #203528;
+      border-radius: 13px;
+      overflow: hidden;
+      transition: .3s;
+    }
+
+    .movie:hover {
+      transform: translateY(-5px);
+      border-color: var(--green);
+      box-shadow: 0 8px 25px #0008;
+    }
+
+    .poster {
+      height: 195px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 50% 35%, #287344, transparent 55%),
+        linear-gradient(145deg, #183d27, #080d0a);
+    }
+
+    .poster::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(transparent 45%, #080b09);
+    }
+
+    .poster span {
+      font-size: 65px;
+      font-weight: bold;
+      color: #ffffff24;
+      z-index: 1;
+    }
+
+    .movie-info {
+      padding: 13px;
+    }
+
+    .movie-info h3 {
+      font-size: 15px;
+      margin-bottom: 9px;
+    }
+
+    .movie-info p {
+      color: var(--muted);
+      font-size: 12px;
+      margin-bottom: 13px;
+    }
+
+    .watch {
+      display: block;
+      background: var(--green);
+      color: #071009;
+      text-align: center;
+      padding: 10px;
+      border-radius: 7px;
+      font-size: 12px;
+      font-weight: bold;
+      transition: .3s;
+    }
+
+    .watch:hover {
+      background: white;
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      color: var(--muted);
+      padding: 35px 10px;
+      grid-column: 1 / -1;
+    }
+
+    .platforms {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 14px;
+      margin-bottom: 35px;
+    }
+
+    .platform {
+      padding: 20px 12px;
+      text-align: center;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      color: white;
+      transition: .3s;
+    }
+
+    .platform:hover {
+      border-color: var(--green);
+      color: var(--green);
+      transform: translateY(-3px);
+    }
+
+    .platform strong {
+      display: block;
+      margin-bottom: 7px;
+    }
+
+    .platform small {
+      color: var(--muted);
+      font-size: 11px;
+    }
+
+    .notice {
+      background: #142019;
+      border: 1px solid var(--border);
+      padding: 18px;
+      border-radius: 10px;
+      color: #b7c4ba;
+      font-size: 13px;
+      line-height: 1.9;
+      margin-top: 35px;
+    }
+
+    footer {
+      background: var(--panel);
+      text-align: center;
+      padding: 28px 15px;
+      color: var(--muted);
+      margin-top: 50px;
+      border-top: 1px solid var(--border);
+      line-height: 2;
+      font-size: 13px;
+    }
+
+    footer span {
+      color: var(--green);
+      font-weight: bold;
+    }
+
+    @media(max-width: 600px) {
+      header {
+        justify-content: center;
+      }
+
+      nav {
+        justify-content: center;
+        gap: 13px;
+      }
+
+      .hero {
+        padding: 60px 5%;
+      }
+
+      .movies {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+      }
+
+      .poster {
+        height: 175px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">VORTEX_MOVES</div>
+
+  <nav>
+    <a href="#home">الرئيسية</a>
+    <a href="#catalog">الأفلام</a>
+    <a href="#catalog">المسلسلات</a>
+    <a href="#catalog">الأنمي</a>
+    <a href="#platforms">منصات المشاهدة</a>
+  </nav>
+</header>
+
+<section class="hero" id="home">
+  <div class="tag">✦ YOUR ENTERTAINMENT UNIVERSE ✦</div>
+
+  <h1>مرحباً بك في <span>VORTEX_MOVES</span></h1>
+
+  <p>
+    اكتشف عالم الأفلام والمسلسلات والأنمي،
+    وابحث عن أعمالك المفضلة وتعرّف على
+    منصات المشاهدة القانونية.
+  </p>
+
+  <div class="search-box">
+    <input
+      type="search"
+      class="search"
+      id="search"
+      placeholder="ابحث عن فيلم أو مسلسل أو أنمي..."
+      aria-label="البحث عن الأعمال"
+    >
+  </div>
+</section>
+
+<main>
+
+  <h2 class="section-title">استكشف عالمنا</h2>
+
+  <div class="categories">
+    <button class="category active" data-filter="all">الكل</button>
+    <button class="category" data-filter="movie">🎬 الأفلام</button>
+    <button class="category" data-filter="series">📺 المسلسلات</button>
+    <button class="category" data-filter="anime">⚡ الأنمي</button>
+  </div>
+
+  <h2 class="section-title" id="catalog">الأعمال المختارة</h2>
+
+  <div class="movies" id="catalog-list">
+
+    <article class="movie" data-type="movie"
+      data-name="interstellar انترستيلار">
+      <div class="poster"><span>V</span></div>
+      <div class="movie-info">
+        <h3>Interstellar</h3>
+        <p>🎬 فيلم خيال علمي</p>
+        <a class="watch" href="https://www.justwatch.com/ma/search?q=Interstellar"
+          target="_blank" rel="noopener noreferrer">
+          ابحث عن المشاهدة ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="movie" data-type="movie"
+      data-name="inception انسبشن">
+      <div class="poster"><span>V</span></div>
+      <div class="movie-info">
+        <h3>Inception</h3>
+        <p>🎬 فيلم خيال وإثارة</p>
+        <a class="watch" href="https://www.justwatch.com/ma/search?q=Inception"
+          target="_blank" rel="noopener noreferrer">
+          ابحث عن المشاهدة ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="movie" data-type="series"
+      data-name="breaking bad بريكنغ باد">
+      <div class="poster"><span>V</span></div>
+      <div class="movie-info">
+        <h3>Breaking Bad</h3>
+        <p>📺 مسلسل درامي</p>
+        <a class="watch" href="https://www.justwatch.com/ma/search?q=Breaking%20Bad"
+          target="_blank" rel="noopener noreferrer">
+          ابحث عن المشاهدة ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="movie" data-type="series"
+      data-name="dark دارك">
+      <div class="poster"><span>V</span></div>
+      <div class="movie-info">
+        <h3>Dark</h3>
+        <p>📺 مسلسل غموض</p>
+        <a class="watch" href="https://www.justwatch.com/ma/search?q=Dark"
+          target="_blank" rel="noopener noreferrer">
+          ابحث عن المشاهدة ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="movie" data-type="anime"
+      data-name="naruto ناروتو">
+      <div class="poster"><span>V</span></div>
+      <div class="movie-info">
+        <h3>Naruto</h3>
+        <p>⚡ أنمي مغامرات</p>
+        <a class="watch" href="https://www.justwatch.com/ma/search?q=Naruto"
+          target="_blank" rel="noopener noreferrer">
+          ابحث عن المشاهدة ↗
+        </a>
+      </div>
+    </article>
+
+    <article class="movie" data-type="anime"
+      data-name="one piece ون بيس">
+      <div class="poster"><span>V</span></div>
+      <div class="movie-info">
+        <h3>One Piece</h3>
+        <p>⚡ أنمي مغامرات</p>
+        <a class="watch" href="https://www.justwatch.com/ma/search?q=One%20Piece"
+          target="_blank" rel="noopener noreferrer">
+          ابحث عن المشاهدة ↗
+        </a>
+      </div>
+    </article>
+
+    <p class="empty" id="empty">
+      لا توجد نتائج مطابقة لبحثك.
+    </p>
+
+  </div>
+
+  <h2 class="section-title" id="platforms">
+    منصات المشاهدة القانونية
+  </h2>
+
+  <div class="platforms">
+
+    <a class="platform" href="https://www.netflix.com/"
+      target="_blank" rel="noopener noreferrer">
+      <strong>NETFLIX</strong>
+      <small>أفلام ومسلسلات</small>
+    </a>
+
+    <a class="platform" href="https://www.crunchyroll.com/"
+      target="_blank" rel="noopener noreferrer">
+      <strong>CRUNCHYROLL</strong>
+      <small>عالم الأنمي</small>
+    </a>
+
+    <a class="platform" href="https://shahid.mbc.net/"
+      target="_blank" rel="noopener noreferrer">
+      <strong>SHAHID</strong>
+      <small>مسلسلات وأفلام</small>
+    </a>
+
+    <a class="platform" href="https://www.youtube.com/"
+      target="_blank" rel="noopener noreferrer">
+      <strong>YOUTUBE</strong>
+      <small>محتوى رسمي وقانوني</small>
+    </a>
+
+  </div>
+
+  <div class="notice">
+    ⚠️ تنبيه: VORTEX_MOVES دليل لاكتشاف الأعمال ومنصات المشاهدة.
+    روابط البحث تحوّلك إلى نتائج البحث في JustWatch،
+    وقد تختلف خيارات المشاهدة حسب بلدك والاشتراك المتاح.
+    احرص على استخدام المصادر المرخصة فقط.
+  </div>
+
+</main>
+
+<footer>
+  <p>© 2026 <span>VORTEX_MOVES</span> - جميع الحقوق محفوظة.</p>
+  <p>YOUR WORLD. YOUR ENTERTAINMENT.</p>
+</footer>
+
+<script>
+  const search = document.getElementById("search");
+  const cards = document.querySelectorAll(".movie");
+  const buttons = document.querySelectorAll(".category");
+  const empty = document.getElementById("empty");
+
+  let activeFilter = "all";
+
+  function filterMovies() {
+    const query = search.value.trim().toLowerCase();
+    let visible = 0;
+
+    cards.forEach(card => {
+      const name = card.dataset.name.toLowerCase();
+      const title = card.querySelector("h3").textContent.toLowerCase();
+
+      const matchesSearch =
+        name.includes(query) || title.includes(query);
+
+      const matchesFilter =
+        activeFilter === "all" ||
+        card.dataset.type === activeFilter;
+
+      const show = matchesSearch && matchesFilter;
+
+      card.style.display = show ? "" : "none";
+
+      if (show) visible++;
+    });
+
+    empty.style.display = visible === 0 ? "block" : "none";
+  }
+
+  search.addEventListener("input", filterMovies);
+
+  buttons.forEach(button => {
+    button.addEventListener("click", () => {
+      activeFilter = button.dataset.filter;
+
+      buttons.forEach(item => {
+        item.classList.remove("active");
+      });
+
+      button.classList.add("active");
+      filterMovies();
+    });
+  });
+</script>
+
+</body>
+</html>
